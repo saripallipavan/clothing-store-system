@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-dark-50: #0f172a;
+  --color-dark-100: #1e293b;
+  --color-dark-200: #334155;
+  --color-dark-300: #475569;
+  --color-dark-400: #64748b;
+  --color-dark-500: #94a3b8;
+  --color-dark-600: #cbd5e1;
+  --color-dark-700: #cbd5e1;
+  --color-dark-800: #e2e8f0; /* light border */
+  --color-dark-900: #ffffff; /* white cards */
+  --color-dark-950: #f1f5f9; /* light page background */
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: #f1f5f9;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Light-themed Glassmorphism utility card styling */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* Premium gradient borders */
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(to bottom right, rgba(168, 85, 247, 0.4), rgba(59, 130, 246, 0.1), rgba(236, 72, 153, 0.4));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Micro-animations and hover transitions */
+.hover-scale {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-scale:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* General text overrides to turn white text elements dark on light card backgrounds */
+h1.text-white, h2.text-white, h3.text-white, h4.text-white, p.text-white, span.text-white, th.text-white, td.text-white, label.text-white, input.text-white, select.text-white, textarea.text-white {
+  color: #0f172a !important;
+}
+
+/* Exempt elements inside buttons, gradient background components, or sidebar */
+aside .text-white,
+aside h1.text-white, aside h2.text-white, aside h3.text-white, aside h4.text-white, aside p.text-white, aside span.text-white, aside a.text-white,
+button .text-white,
+button.text-white,
+a.text-white.bg-gradient-to-r,
+button.text-white.bg-gradient-to-r,
+.bg-gradient-to-r *,
+.bg-purple-600 *,
+.bg-indigo-600 *,
+.bg-red-650 *,
+.bg-green-650 *,
+.bg-red-600 *,
+.bg-green-600 *,
+.bg-red-500 *,
+.bg-green-500 * {
+  color: #ffffff !important;
+}

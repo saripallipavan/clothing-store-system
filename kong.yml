@@ -1,0 +1,19 @@
+_format_version: "3.0"
+
+services:
+  - name: backend-service
+    url: http://backend:5000
+    routes:
+      - name: api-route
+        paths:
+          - /api
+        strip_path: false
+      - name: uploads-route
+        paths:
+          - /uploads
+        strip_path: false
+    plugins:
+      - name: rate-limiting
+        config:
+          minute: 120
+          policy: local

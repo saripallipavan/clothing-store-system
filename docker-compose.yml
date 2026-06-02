@@ -1,0 +1,65 @@
+version: '3.8'
+
+services:
+  mongo:
+    image: mongo:latest
+    container_name: clothing_store_mongo
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - clothing-net
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: clothing_store_backend
+    environment:
+      - PORT=5000
+      - MONGODB_URI=mongodb://mongo:27017/clothing_store
+      - JWT_SECRET=super_secret_jwt_key_clothing_store_12345!@#$%
+      - RAZORPAY_KEY_ID=rzp_test_dummykeyid1234
+      - RAZORPAY_KEY_SECRET=dummysecret5678
+    expose:
+      - '5000'
+    depends_on:
+      - mongo
+    networks:
+      - clothing-net
+
+  kong:
+    image: kong:3.4-alpine
+    container_name: clothing_store_kong
+    environment:
+      KONG_DATABASE: "off"
+      KONG_DECLARATIVE_CONFIG: /usr/local/kong/kong.yml
+      KONG_PROXY_LISTEN: 0.0.0.0:8000
+    volumes:
+      - ./kong.yml:/usr/local/kong/kong.yml
+    ports:
+      - '5000:8000'
+    depends_on:
+      - backend
+    networks:
+      - clothing-net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: clothing_store_frontend
+    ports:
+      - '5173:80'
+    depends_on:
+      - kong
+    networks:
+      - clothing-net
+
+volumes:
+  mongo-data:
+
+networks:
+  clothing-net:
+    driver: bridge

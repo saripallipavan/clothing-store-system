@@ -1,0 +1,27 @@
+# Dependency directories (recursive)
+**/node_modules/
+node_modules/
+
+# Environment configuration files
+**/.env
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Build outputs
+**/dist/
+**/build/
+dist/
+build/
+
+# Logs
+*.log
+**/*.log
+
+# System/IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
